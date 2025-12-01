@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayurvedic Medicine Recommender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <p id="popup-message"></p>
+      <button id="close-popup">OK</button>
+    </div>
+  </div>
+  
+  <main class="panel">
+    <form id="medicineForm">
+      <div class="inputs">
+        <div class="field">
+          <label for="age">AGE</label>
+          <input type="number" id="age" name="age" min="0" required placeholder="Enter the patients current Age" />
+        </div>
+        <div class="field">
+          <label for="gender">GENDER</label>
+          <select id="gender" name="gender" required>
+            <option value="" disabled selected hidden>Choose…</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="severity">SEVERITY</label>
+          <select id="severity" name="severity" required>
+            <option value="" disabled selected hidden>Choose…</option>
+            <option value="LOW">LOW</option>
+            <option value="MEDIUM">NORMAL</option>
+            <option value="HIGH">HIGH</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>SELECT SYMPTOMS</legend>
+        <div class="symptom-group">
+            <label><input type="checkbox" name="symptom" value="itching" id="itching" /> Itching</label>
+            <label><input type="checkbox" name="symptom" value="skin_rash" id="skin_rash" /> Skin rash</label>
+            <label><input type="checkbox" name="symptom" value="nodal_skin_eruptions" id="nodal_skin_eruptions" /> Nodal skin eruptions</label>
+            <label><input type="checkbox" name="symptom" value="continuous_sneezing" id="continuous_sneezing" /> Continuous sneezing</label>
+            <label><input type="checkbox" name="symptom" value="shivering" id="shivering" /> Shivering</label>
+            <label><input type="checkbox" name="symptom" value="chills" id="chills" /> Chills</label>
+            <label><input type="checkbox" name="symptom" value="joint_pain" id="joint_pain" /> Joint pain</label>
+            <label><input type="checkbox" name="symptom" value="stomach_pain" id="stomach_pain" /> Stomach pain</label>
+            <label><input type="checkbox" name="symptom" value="acidity" id="acidity" /> Acidity</label>
+            <label><input type="checkbox" name="symptom" value="ulcers_on_tongue" id="ulcers_on_tongue" /> Ulcers on tongue</label>
+            <label><input type="checkbox" name="symptom" value="muscle_wasting" id="muscle_wasting" /> Muscle wasting</label>
+            <label><input type="checkbox" name="symptom" value="vomiting" id="vomiting" /> Vomiting</label>
+            <label><input type="checkbox" name="symptom" value="burning_micturition" id="burning_micturition" /> Burning micturition</label>
+            <label><input type="checkbox" name="symptom" value="spotting_urination" id="spotting_urination" /> Spotting urination</label>
+            <label><input type="checkbox" name="symptom" value="fatigue" id="fatigue" /> Fatigue</label>
+            <label><input type="checkbox" name="symptom" value="weight_gain" id="weight_gain" /> Weight gain</label>
+            <label><input type="checkbox" name="symptom" value="anxiety" id="anxiety" /> Anxiety</label>
+            <label><input type="checkbox" name="symptom" value="cold_hands_and_feets" id="cold_hands_and_feets" /> Cold hands and feets</label>
+            <label><input type="checkbox" name="symptom" value="mood_swings" id="mood_swings" /> Mood swings</label>
+            <label><input type="checkbox" name="symptom" value="weight_loss" id="weight_loss" /> Weight loss</label>
+            <label><input type="checkbox" name="symptom" value="restlessness" id="restlessness" /> Restlessness</label>
+            <label><input type="checkbox" name="symptom" value="lethargy" id="lethargy" /> Lethargy</label>
+            <label><input type="checkbox" name="symptom" value="patches_in_throat" id="patches_in_throat" /> Patches in throat</label>
+            <label><input type="checkbox" name="symptom" value="irregular_sugar_level" id="irregular_sugar_level" /> Irregular sugar level</label>
+            <label><input type="checkbox" name="symptom" value="cough" id="cough" /> Cough</label>
+            <label><input type="checkbox" name="symptom" value="high_fever" id="high_fever" /> High fever</label>
+            <label><input type="checkbox" name="symptom" value="sunken_eyes" id="sunken_eyes" /> Sunken eyes</label>
+            <label><input type="checkbox" name="symptom" value="breathlessness" id="breathlessness" /> Breathlessness</label>
+            <label><input type="checkbox" name="symptom" value="sweating" id="sweating" /> Sweating</label>
+            <label><input type="checkbox" name="symptom" value="dehydration" id="dehydration" /> Dehydration</label>
+            <label><input type="checkbox" name="symptom" value="indigestion" id="indigestion" /> Indigestion</label>
+            <label><input type="checkbox" name="symptom" value="headache" id="headache" /> Headache</label>
+            <label><input type="checkbox" name="symptom" value="yellowish_skin" id="yellowish_skin" /> Yellowish skin</label>
+            <label><input type="checkbox" name="symptom" value="dark_urine" id="dark_urine" /> Dark urine</label>
+            <label><input type="checkbox" name="symptom" value="nausea" id="nausea" /> Nausea</label>
+            <label><input type="checkbox" name="symptom" value="loss_of_appetite" id="loss_of_appetite" /> Loss of appetite</label>
+            <label><input type="checkbox" name="symptom" value="pain_behind_the_eyes" id="pain_behind_the_eyes" /> Pain behind the eyes</label>
+            <label><input type="checkbox" name="symptom" value="back_pain" id="back_pain" /> Back pain</label>
+            <label><input type="checkbox" name="symptom" value="constipation" id="constipation" /> Constipation</label>
+            <label><input type="checkbox" name="symptom" value="abdominal_pain" id="abdominal_pain" /> Abdominal pain</label>
+            <label><input type="checkbox" name="symptom" value="diarrhoea" id="diarrhoea" /> Diarrhoea</label>
+            <label><input type="checkbox" name="symptom" value="mild_fever" id="mild_fever" /> Mild fever</label>
+            <label><input type="checkbox" name="symptom" value="yellow_urine" id="yellow_urine" /> Yellow urine</label>
+            <label><input type="checkbox" name="symptom" value="yellowing_of_eyes" id="yellowing_of_eyes" /> Yellowing of eyes</label>
+            <label><input type="checkbox" name="symptom" value="acute_liver_failure" id="acute_liver_failure" /> Acute liver failure</label>
+            <label><input type="checkbox" name="symptom" value="fluid_overload" id="fluid_overload" /> Fluid overload</label>
+            <label><input type="checkbox" name="symptom" value="swelling_of_stomach" id="swelling_of_stomach" /> Swelling of stomach</label>
+            <label><input type="checkbox" name="symptom" value="swelled_lymph_nodes" id="swelled_lymph_nodes" /> Swelled lymph nodes</label>
+            <label><input type="checkbox" name="symptom" value="malaise" id="malaise" /> Malaise</label>
+            <label><input type="checkbox" name="symptom" value="blurred_and_distorted_vision" id="blurred_and_distorted_vision" /> Blurred and distorted vision</label>
+            <label><input type="checkbox" name="symptom" value="phlegm" id="phlegm" /> Phlegm</label>
+            <label><input type="checkbox" name="symptom" value="throat_irritation" id="throat_irritation" /> Throat irritation</label>
+            <label><input type="checkbox" name="symptom" value="redness_of_eyes" id="redness_of_eyes" /> Redness of eyes</label>
+            <label><input type="checkbox" name="symptom" value="sinus_pressure" id="sinus_pressure" /> Sinus pressure</label>
+            <label><input type="checkbox" name="symptom" value="runny_nose" id="runny_nose" /> Runny nose</label>
+            <label><input type="checkbox" name="symptom" value="congestion" id="congestion" /> Congestion</label>
+            <label><input type="checkbox" name="symptom" value="chest_pain" id="chest_pain" /> Chest pain</label>
+            <label><input type="checkbox" name="symptom" value="weakness_in_limbs" id="weakness_in_limbs" /> Weakness in limbs</label>
+            <label><input type="checkbox" name="symptom" value="fast_heart_rate" id="fast_heart_rate" /> Fast heart rate</label>
+            <label><input type="checkbox" name="symptom" value="pain_during_bowel_movements" id="pain_during_bowel_movements" /> Pain during bowel movements</label>
+            <label><input type="checkbox" name="symptom" value="pain_in_anal_region" id="pain_in_anal_region" /> Pain in anal region</label>
+            <label><input type="checkbox" name="symptom" value="bloody_stool" id="bloody_stool" /> Bloody stool</label>
+            <label><input type="checkbox" name="symptom" value="irritation_in_anus" id="irritation_in_anus" /> Irritation in anus</label>
+            <label><input type="checkbox" name="symptom" value="neck_pain" id="neck_pain" /> Neck pain</label>
+            <label><input type="checkbox" name="symptom" value="dizziness" id="dizziness" /> Dizziness</label>
+            <label><input type="checkbox" name="symptom" value="cramps" id="cramps" /> Cramps</label>
+            <label><input type="checkbox" name="symptom" value="bruising" id="bruising" /> Bruising</label>
+            <label><input type="checkbox" name="symptom" value="obesity" id="obesity" /> Obesity</label>
+            <label><input type="checkbox" name="symptom" value="swollen_legs" id="swollen_legs" /> Swollen legs</label>
+            <label><input type="checkbox" name="symptom" value="swollen_blood_vessels" id="swollen_blood_vessels" /> Swollen blood vessels</label>
+            <label><input type="checkbox" name="symptom" value="puffy_face_and_eyes" id="puffy_face_and_eyes" /> Puffy face and eyes</label>
+            <label><input type="checkbox" name="symptom" value="enlarged_thyroid" id="enlarged_thyroid" /> Enlarged thyroid</label>
+            <label><input type="checkbox" name="symptom" value="brittle_nails" id="brittle_nails" /> Brittle nails</label>
+            <label><input type="checkbox" name="symptom" value="swollen_extremeties" id="swollen_extremeties" /> Swollen extremeties</label>
+            <label><input type="checkbox" name="symptom" value="excessive_hunger" id="excessive_hunger" /> Excessive hunger</label>
+            <label><input type="checkbox" name="symptom" value="extra_marital_contacts" id="extra_marital_contacts" /> Extra martial contacts</label>
+            <label><input type="checkbox" name="symptom" value="drying_and_tingling_lips" id="drying_and_tingling_lips" /> Drying and tingling lips</label>
+            <label><input type="checkbox" name="symptom" value="slurred_speech" id="slurred_speech" /> Slurred speech</label>
+            <label><input type="checkbox" name="symptom" value="knee_pain" id="knee_pain" /> Knee pain</label>
+            <label><input type="checkbox" name="symptom" value="hip_joint_pain" id="hip_joint_pain" /> Hip joint pain</label>
+            <label><input type="checkbox" name="symptom" value="muscle_weakness" id="muscle_weakness" /> Muscle weakness</label>
+            <label><input type="checkbox" name="symptom" value="stiff_neck" id="stiff_neck" /> Stiff neck</label>
+            <label><input type="checkbox" name="symptom" value="swelling_joints" id="swelling_joints" /> Swelling joints</label>
+            <label><input type="checkbox" name="symptom" value="movement_stiffness" id="movement_stiffness" /> Movement stiffness</label>
+            <label><input type="checkbox" name="symptom" value="spinning_movements" id="spinning_movements" /> Spinning movements</label>
+            <label><input type="checkbox" name="symptom" value="loss_of_balance" id="loss_of_balance" /> Loss of balance</label>
+            <label><input type="checkbox" name="symptom" value="unsteadiness" id="unsteadiness" /> Unsteadiness</label>
+            <label><input type="checkbox" name="symptom" value="weakness_of_one_body_side" id="weakness_of_one_body_side" /> Weakness of one body side</label>
+            <label><input type="checkbox" name="symptom" value="loss_of_smell" id="loss_of_smell" /> Loss of smell</label>
+            <label><input type="checkbox" name="symptom" value="bladder_discomfort" id="bladder_discomfort" /> Bladder discomfort</label>
+            <label><input type="checkbox" name="symptom" value="foul_smell_of_urine" id="foul_smell_of_urine" /> Foul smell of urine</label>
+            <label><input type="checkbox" name="symptom" value="continuous_feel_of_urine" id="continuous_feel_of_urine" /> Continuous feel of urine</label>
+            <label><input type="checkbox" name="symptom" value="passage_of_gases" id="passage_of_gases" /> Passage of gases</label>
+            <label><input type="checkbox" name="symptom" value="internal_itching" id="internal_itching" /> Internal itching</label>
+            <label><input type="checkbox" name="symptom" value="toxic_look_(typhos)" id="toxic_look_(typhos)" /> Toxic look (typhos)</label>
+            <label><input type="checkbox" name="symptom" value="depression" id="depression" /> Depression</label>
+            <label><input type="checkbox" name="symptom" value="irritability" id="irritability" /> Irritability</label>
+            <label><input type="checkbox" name="symptom" value="muscle_pain" id="muscle_pain" /> Muscle pain</label>
+            <label><input type="checkbox" name="symptom" value="altered_sensorium" id="altered_sensorium" /> Altered sensorium</label>
+            <label><input type="checkbox" name="symptom" value="red_spots_over_body" id="red_spots_over_body" /> Red spots over body</label>
+            <label><input type="checkbox" name="symptom" value="belly_pain" id="belly_pain" /> Belly pain</label>
+            <label><input type="checkbox" name="symptom" value="abnormal_menstruation" id="abnormal_menstruation" /> Abnormal menstruation</label>
+            <label><input type="checkbox" name="symptom" value="dischromic_patches" id="dischromic_patches" /> Dischromic patches</label>
+            <label><input type="checkbox" name="symptom" value="watering_from_eyes" id="watering_from_eyes" /> Watering from eyes</label>
+            <label><input type="checkbox" name="symptom" value="increased_appetite" id="increased_appetite" /> Increased appetite</label>
+            <label><input type="checkbox" name="symptom" value="polyuria" id="polyuria" /> Polyuria</label>
+            <label><input type="checkbox" name="symptom" value="family_history" id="family_history" /> Family history</label>
+            <label><input type="checkbox" name="symptom" value="mucoid_sputum" id="mucoid_sputum" /> Mucoid sputum</label>
+            <label><input type="checkbox" name="symptom" value="rusty_sputum" id="rusty_sputum" /> Rusty sputum</label>
+            <label><input type="checkbox" name="symptom" value="lack_of_concentration" id="lack_of_concentration" /> Lack of concentration</label>
+            <label><input type="checkbox" name="symptom" value="visual_disturbances" id="visual_disturbances" /> Visual disturbances</label>
+            <label><input type="checkbox" name="symptom" value="receiving_blood_transfusion" id="receiving_blood_transfusion" /> Receiving blood transfusion</label>
+            <label><input type="checkbox" name="symptom" value="receiving_unsterile_injections" id="receiving_unsterile_injections" /> Receiving unsterile injections</label>
+            <label><input type="checkbox" name="symptom" value="coma" id="coma" /> Coma</label>
+            <label><input type="checkbox" name="symptom" value="stomach_bleeding" id="stomach_bleeding" /> Stomach bleeding</label>
+            <label><input type="checkbox" name="symptom" value="distention_of_abdomen" id="distention_of_abdomen" /> Distention of abdomen</label>
+            <label><input type="checkbox" name="symptom" value="history_of_alcohol_consumption" id="history_of_alcohol_consumption" /> History of alcohol consumption</label>
+            <label><input type="checkbox" name="symptom" value="fluid_overload" id="fluid_overload" /> Fluid overload</label>
+            <label><input type="checkbox" name="symptom" value="blood_in_sputum" id="blood_in_sputum" /> Blood in sputum</label>
+            <label><input type="checkbox" name="symptom" value="prominent_veins_on_calf" id="prominent_veins_on_calf" /> Prominent veins on calf</label>
+            <label><input type="checkbox" name="symptom" value="palpitations" id="palpitations" /> Palpitations</label>
+            <label><input type="checkbox" name="symptom" value="painful_walking" id="painful_walking" /> Painful walking</label>
+            <label><input type="checkbox" name="symptom" value="pus_filled_pimples" id="pus_filled_pimples" /> Pus filled pimples</label>
+            <label><input type="checkbox" name="symptom" value="blackheads" id="blackheads" /> Blackheads</label>
+            <label><input type="checkbox" name="symptom" value="scurring" id="scurring" /> Scurring</label>
+            <label><input type="checkbox" name="symptom" value="skin_peeling" id="skin_peeling" /> Skin peeling</label>
+            <label><input type="checkbox" name="symptom" value="silver_like_dusting" id="silver_like_dusting" /> Silver like dusting</label>
+            <label><input type="checkbox" name="symptom" value="small_dents_in_nails" id="small_dents_in_nails" /> Small dents in nails</label>
+            <label><input type="checkbox" name="symptom" value="inflammatory_nails" id="inflammatory_nails" /> Inflammatory nails</label>
+            <label><input type="checkbox" name="symptom" value="blister" id="blister" /> Blister</label>
+            <label><input type="checkbox" name="symptom" value="red_sore_around_nose" id="red_sore_around_nose" /> Red sore around nose</label>
+            <label><input type="checkbox" name="symptom" value="yellow_crust_ooze" id="yellow_crust_ooze" /> Yellow crust ooze</label>
+        </div>
+      </fieldset>
+
+      <button type="submit">Get Recommendation</button>
+    </form>
+    <p id="output"></p>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
